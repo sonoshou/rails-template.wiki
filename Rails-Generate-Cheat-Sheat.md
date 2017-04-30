@@ -1,6 +1,6 @@
 ## **コントローラーを作りたいとき**
 ### **`rails generate controller <コントローラー名> <アクション名>`**
-コントローラー名は**複数形**で、頭文字を**大文字**にする。
+コントローラー名は**複数形**で、頭文字を**大文字**にする。  
 newアクションを持つUsersコントローラーを作るときは次のように入力する。
 
 ```cmd:command
@@ -10,7 +10,7 @@ $ rails generate controller Users new
 
 ## **モデルを作りたいとき**
 ### **`rails generate model <モデル名> <カラム名：型>`**
-モデル名は**単数形**で、頭文字を**大文字**にする。
+モデル名は**単数形**で、頭文字を**大文字**にする。  
 name、emailの2つの項目を持つUserモデルを作るとき。
 
 ```cmd:command
@@ -18,7 +18,7 @@ $ rails generate model User name:string, email:string
 
 ```
 
-`rails generate model User`によって作られたマイグレーションファイルは次の通り。
+`rails generate model User`によって作られたマイグレーションファイルは次の通り。  
 テーブル名は`Users`と**複数形**になる。
 
 ```
