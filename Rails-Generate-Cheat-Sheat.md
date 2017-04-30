@@ -15,7 +15,6 @@ name、emailの2つの項目を持つUserモデルを作るとき。
 
 ```cmd:command
 $ rails generate model User name:string, email:string
-
 ```
 
 `rails generate model User`によって作られたマイグレーションファイルは次の通り。  
