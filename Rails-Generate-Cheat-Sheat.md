@@ -5,7 +5,6 @@ newアクションを持つUsersコントローラーを作るときは次のよ
 
 ```cmd:command
 $ rails generate controller Users new
-
 ```
 
 ## **モデルを作りたいとき**
