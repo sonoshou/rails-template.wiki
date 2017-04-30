@@ -20,4 +20,11 @@
 ### 5章
 
 - Bootstrapの導入
-- 簡単な画像やリンクのサンプル
+- 画像の挿入
+- ルーティングの見直し
+  - `root_path`, `home_path` の設定
+- 統合テストの導入
+  -　リンクのテスト
+  - `rails generate integration_test site_layout`
+- Userのコントローラ追加
+  - `rails generate controller Users new`
