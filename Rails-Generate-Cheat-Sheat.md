@@ -21,7 +21,7 @@ $ rails generate model User name:string, email:string
 `rails generate model User`によって作られたマイグレーションファイルは次の通り。
 テーブル名は`Users`と**複数形**になる。
 
-```rb:[timestamp]_create_users.rb
+```
 class CreateUsers < ActiveRecord::Migration
   def change
     create_table :users do |t|
@@ -32,6 +32,8 @@ class CreateUsers < ActiveRecord::Migration
     end
   end
 end
+
+# [timestamp]_create_users.rb
 ```
 
 ### マイグレーションファイルを適用したいとき
@@ -57,20 +59,24 @@ $ bundle exec rake db:rollback
 $ rails generate migration add_index_to_users_email
 ```
 
-```rb:[timestamp]_add_index_to_users_email.rb
+```
 class AddIndexToUsersEmail < ActiveRecord::Migration
 end
+
+# [timestamp]_add_index_to_users_email.rb
 ```
 
 
 手順２．作成されたマイグレーションファイルにインデックスを定義する
 
-```rb:[timestamp]_add_index_to_users_email.rb
+```
 class AddIndexToUsersEmail < ActiveRecord::Migration
   def change
     add_index :users, :email, unique: true
   end
 end
+
+# [timestamp]_add_index_to_users_email.rb
 ```
 
 ※`unique: true`はインデックスに対して一意性を強制するオプション。オプションをつけなければインデックス自体の一意性は強制されない。
@@ -95,16 +101,18 @@ $ rails generate migration add_password_digest_to_users password_digest:string
 
 作成されたマイグレーションファイル
 
-```rb:[timestamp]_add_password_digest_to_users.rb
+```
 class AddPasswordDigestToUsers < ActiveRecord::Migration
   def change
     add_column :users, :password_digest, :string
   end
 end
+
+# [timestamp]_add_password_digest_to_users.rb
 ```
 
 手順２．作成されたマイグレーションファイルを適用する
 
-```cmd:command
+```
 $ bundle exec rake db:migrate
 ```
