@@ -5,8 +5,9 @@ https://railstutorial.jp/chapters/filling_in_the_layout?version=5.0#sec-sass
 
 ## 特徴的な機能
 
-Sass は CSS を強化したものであり、既存の CSS　をそのまま貼り付けても、基本的には動作する。  
-CSS から主に拡張された機能を紹介する。
+Sass は CSS を拡張したものである。  
+したがって、既存の CSS　をそのまま貼り付けても、基本的には動作する。  
+ここでは、 CSS から主に拡張された機能を紹介する。
 
 ### ネスト
 
