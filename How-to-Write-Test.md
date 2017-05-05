@@ -8,10 +8,11 @@
 `test` に**テストタイトル**を記述。  
 `do` から `end` のブロックの間に、**テスト内容**を記述。
 
+```
 test "should be valid" do
   assert @user.valid?
 end
-
+```
 
 ### モデルのテスト
 
