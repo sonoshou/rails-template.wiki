@@ -5,12 +5,12 @@
 
 ## 基本的な書き方
 
-`test` に**テストタイトル**を記述。  
+`test` に**テスト名**を記述。  
 `do` から `end` のブロックの間に、**テスト内容**を記述。
 
 ```
-test "should be valid" do
-  assert @user.valid?
+test "テスト名" do
+  [テスト内容]
 end
 ```
 
