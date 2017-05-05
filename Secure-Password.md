@@ -1,0 +1,85 @@
+## 概要
+
+ユーザデータベースに保存するパスワードを暗号（ハッシュ）化する手順
+
+参考URL：
+https://railstutorial.jp/chapters/modeling_users?version=5.0#sec-a_hashed_password
+
+## セキュアなパスワード
+
+1. データベースに暗号化されて保存されている。
+2. パスワードの最小文字数が設定されている。
+
+## 手順
+
+### 1. usersテーブルにpasswordのカラムを追加する。
+
+マイグレーションファイルを作成。
+
+```
+$ rails generate migration add_password_digest_to_users password_digest:string
+```
+
+作成したファイルの中身は以下の通りにする。
+
+```
+class AddPasswordDigestToUsers < ActiveRecord::Migration[5.0]
+  def change
+    add_column :users, :password_digest, :string
+  end
+end
+```
+
+データベースをマイグレーションする。
+
+```
+$ rails db:migrate
+```
+
+### 2. `bcrypt`のgemを追加する。
+
+Gemfileに追記。
+
+```
+source 'https://rubygems.org'
+
+gem 'rails',          '5.0.0.1'
+gem 'bcrypt',         '3.1.11'
+.
+.
+.
+```
+
+gemをインストールする。
+
+```
+bundle install
+```
+
+### 3. モデルに`has_secure_password`を追加する。
+
+```
+class User < ApplicationRecord
+  before_save { self.email = email.downcase }
+  validates :name, presence: true, length: { maximum: 50 }
+  VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i
+  validates :email, presence: true, length: { maximum: 255 },
+                    format: { with: VALID_EMAIL_REGEX },
+                    uniqueness: { case_sensitive: false }
+  has_secure_password
+end
+```
+
+### 4. モデルに検証を追加する。
+
+```
+class User < ApplicationRecord
+  before_save { self.email = self.email.downcase }
+  validates :name, presence: true, length: { maximum: 50 }
+  VALID_EMAIL_REGEX = /\A[\w+\-.]+@[a-z\d\-.]+\.[a-z]+\z/i
+  validates :email, presence: true, length: { maximum: 255 },
+  format: { with: VALID_EMAIL_REGEX }, uniqueness: { case_sensitive: false }
+  has_secure_password
+  validates :password, presence: true, length: { minimum: 6 }
+end
+```
