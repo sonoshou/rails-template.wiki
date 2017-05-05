@@ -128,3 +128,9 @@ test "email addresses should be unique" do
   assert_not duplicate_user.valid?
 end
 ```
+
+ただし、*Active Record*はデータベースレベルの一意性を保証しません。  
+データベースレベルで一意性を保証するためには、  
+データベース上の任意のカラムにインデックス (index) を追加し、  
+そのインデックスが一意であるようにすれば解決します。
+また、インデックスにより、`find`などの検索が容易になります。
