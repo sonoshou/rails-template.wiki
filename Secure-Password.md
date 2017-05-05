@@ -10,6 +10,11 @@ https://railstutorial.jp/chapters/modeling_users?version=5.0#sec-a_hashed_passwo
 1. データベースに暗号化されて保存されている。
 2. パスワードの最小文字数が設定されている。
 
+**bcryptアルゴリズム**を用いる。  
+bcryptアルゴリズムではハッシュ化する前にソルト化されたハッシュ (Salted Hash) を追加する。  
+これにより、辞書攻撃 (Dictionary Attacks) やレインボーテーブル攻撃 (Rainbow Table Attacks) といった  
+タイプの攻撃を防ぐことができる。
+
 ## 手順
 
 ### 1. usersテーブルにpasswordのカラムを追加する。
