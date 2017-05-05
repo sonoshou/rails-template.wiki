@@ -52,6 +52,19 @@ end
 
 ## テストのサンプル
 
+これらのサンプルは以下のクラス内に書かれたものとする。
+
+```
+class UserTest < ActiveSupport::TestCase
+  def setup
+    @user = User.new(name: "Example User", email: "user@example.com")
+  end
+
+  # ここにテストを記述。
+
+end
+```
+
 ### 存在性のテスト
 
 ```
@@ -100,6 +113,17 @@ end
 ```
 test "email addresses should be unique" do
   duplicate_user = @user.dup
+  @user.save
+  assert_not duplicate_user.valid?
+end
+```
+
+ただし、メールアドレスの場合は、大文字と小文字を区別しないテストを実施する必要がある。
+
+```
+test "email addresses should be unique" do
+  duplicate_user = @user.dup
+  duplicate_user.email = @user.email.upcase
   @user.save
   assert_not duplicate_user.valid?
 end
