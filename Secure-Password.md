@@ -89,6 +89,32 @@ class User < ApplicationRecord
 end
 ```
 
+## 確認
+
+```
+$ rails console
+
+>> User.create(name: "Michael Hartl", email: "mhartl@example.com",
+?>             password: "foobar", password_confirmation: "foobar")
+=> #<User id: 1, name: "Michael Hartl", email: "mhartl@example.com",
+created_at: "2016-05-23 20:36:46", updated_at: "2016-05-23 20:36:46",
+password_digest: "$2a$10$xxucoRlMp06RLJSfWpZ8hO8Dt9AZXlGRi3usP3njQg3...">
+
+# 誤ったパスワード
+>> user.authenticate("not_the_right_password")
+false
+>> user.authenticate("foobaz")
+false
+
+## 正しいパスワード
+>> user.authenticate("foobar")
+=> #<User id: 1, name: "Michael Hartl", email: "mhartl@example.com",
+created_at: "2016-05-23 20:36:46", updated_at: "2016-05-23 20:36:46",
+password_digest: "$2a$10$xxucoRlMp06RLJSfWpZ8hO8Dt9AZXlGRi3usP3njQg3...">
+```
+
+
+
 ## 備考
 
 `has_secure_password`は以下の効果がある。
