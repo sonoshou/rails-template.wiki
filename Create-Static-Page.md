@@ -41,7 +41,7 @@ end
 URLに`static_pages`が含まれるため、  
 これを取り除きたい場合は、以下のようにする。
 
-** app/config/routes.rb **
+**app/config/routes.rb**
 
 ```
 Rails.application.routes.draw do
