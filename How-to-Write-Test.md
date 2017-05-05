@@ -18,7 +18,7 @@ end
 `setup` メソッド内に記述することにより、  
 テストの間、インスタンス変数にアクセスすることができる。
 
-#### testの基本的な書き方
+#### assert と assert_not メソッド
 
 ```
 class UserTest < ActiveSupport::TestCase
