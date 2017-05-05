@@ -3,9 +3,22 @@
 テストの書き方について、備忘録を残す。  
 網羅性はない。
 
-### モデル
+### モデルのテスト
 
-**userをcreateするテスト**
+####seuptメソッド
+
+```
+class UserTest < ActiveSupport::TestCase
+  def setup
+    @user = User.new(name: "Example User", email: "user@example.com")
+  end
+end
+```
+
+`setup` メソッド内に記述することにより、  
+テストの間、インスタンス変数にアクセスすることができる。
+
+#### testの基本的な書き方
 
 ```
 class UserTest < ActiveSupport::TestCase
@@ -16,8 +29,12 @@ class UserTest < ActiveSupport::TestCase
   test "should be valid" do
     assert @user.valid?
   end
+  
+  test "name should be present" do
+    @user.name = "     "
+    assert_not @user.valid?
+  end
 end
 ```
 
-`setup` メソッド内に記述することにより、  
-テストの間、インスタンス変数にアクセスすることができる。
+`assert` と `assert_not` で、`true` と `false` の戻り値が期待通りか否かを判断する。
