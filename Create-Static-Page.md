@@ -35,3 +35,17 @@ end
 などが追加される。  
 
 その他、`helper`や`coffee`、`test`ファイルが追加される。
+
+##オプション
+
+URLに`static_pages`が含まれるため、  
+これを取り除きたい場合は、以下のようにする。
+
+** app/config/routes.rb **
+
+```
+Rails.application.routes.draw do
+  root 'static_pages#home'
+  get  '/about',   to: 'static_pages#about'
+end
+```
