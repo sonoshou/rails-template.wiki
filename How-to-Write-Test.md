@@ -5,7 +5,7 @@
 
 ### モデルのテスト
 
-####seuptメソッド
+#### seuptメソッド
 
 ```
 class UserTest < ActiveSupport::TestCase
