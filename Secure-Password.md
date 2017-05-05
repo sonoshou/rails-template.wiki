@@ -94,6 +94,7 @@ end
 ```
 $ rails console
 
+# ユーザを作成
 >> User.create(name: "Michael Hartl", email: "mhartl@example.com",
 ?>             password: "foobar", password_confirmation: "foobar")
 => #<User id: 1, name: "Michael Hartl", email: "mhartl@example.com",
@@ -106,7 +107,7 @@ false
 >> user.authenticate("foobaz")
 false
 
-## 正しいパスワード
+# 正しいパスワード
 >> user.authenticate("foobar")
 => #<User id: 1, name: "Michael Hartl", email: "mhartl@example.com",
 created_at: "2016-05-23 20:36:46", updated_at: "2016-05-23 20:36:46",
