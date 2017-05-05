@@ -31,7 +31,7 @@ class CreateUsers < ActiveRecord::Migration
   end
 end
 
-# [timestamp]_create_users.rb
+# db/migrate/[timestamp]_create_users.rb
 ```
 
 ### マイグレーションファイルを適用したいとき
@@ -61,7 +61,7 @@ $ rails generate migration add_index_to_users_email
 class AddIndexToUsersEmail < ActiveRecord::Migration
 end
 
-# [timestamp]_add_index_to_users_email.rb
+# db/migrate/[timestamp]_add_index_to_users_email.rb
 ```
 
 
@@ -74,7 +74,7 @@ class AddIndexToUsersEmail < ActiveRecord::Migration
   end
 end
 
-# [timestamp]_add_index_to_users_email.rb
+# db/migrate/[timestamp]_add_index_to_users_email.rb
 ```
 
 ※`unique: true`はインデックスに対して一意性を強制するオプション。オプションをつけなければインデックス自体の一意性は強制されない。
@@ -106,7 +106,7 @@ class AddPasswordDigestToUsers < ActiveRecord::Migration
   end
 end
 
-# [timestamp]_add_password_digest_to_users.rb
+# db/migrate/[timestamp]_add_password_digest_to_users.rb
 ```
 
 手順２．作成されたマイグレーションファイルを適用する
