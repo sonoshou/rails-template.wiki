@@ -50,7 +50,8 @@ $ bundle exec rake db:rollback
 ## **存在するテーブルのカラムにインデックスを追加するとき**
 以下の例は、usersテーブルのemailカラムにインデックスを追加する場合の流れです。
 
-手順１.インデックス追加用のマイグレーションファイルを作成する
+**手順１.インデックス追加用のマイグレーションファイルを作成する**
+
 ### **`rails generate migration <マイグレーションファイル名>`**
 
 ```cmd:command
@@ -65,7 +66,7 @@ end
 ```
 
 
-手順２．作成されたマイグレーションファイルにインデックスを定義する
+**手順２．作成されたマイグレーションファイルにインデックスを定義する**
 
 ```
 class AddIndexToUsersEmail < ActiveRecord::Migration
@@ -79,7 +80,7 @@ end
 
 ※`unique: true`はインデックスに対して一意性を強制するオプション。オプションをつけなければインデックス自体の一意性は強制されない。
 
-手順３．インデックスを定義したマイグレーションファイルを適用する
+**手順３．インデックスを定義したマイグレーションファイルを適用する**
 
 ```cmd:command
 $ bundle exec rake db:migrate
@@ -90,7 +91,8 @@ $ bundle exec rake db:migrate
 以下の例は、usersテーブルにpassword_digestというカラムを追加するときです。
 
 
-手順１.インデックス追加用のマイグレーションファイルを作成する
+**手順１.インデックス追加用のマイグレーションファイルを作成する**
+
 ### **`rails generate migration <マイグレーションファイル名> <追加するカラム名：型>`**
 
 ```cmd:command
@@ -109,7 +111,7 @@ end
 # db/migrate/[timestamp]_add_password_digest_to_users.rb
 ```
 
-手順２．作成されたマイグレーションファイルを適用する
+**手順２．作成されたマイグレーションファイルを適用する**
 
 ```
 $ bundle exec rake db:migrate
