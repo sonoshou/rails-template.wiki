@@ -114,3 +114,29 @@ footer {
   color: $light-gray;
 }
 ```
+
+### ミックスイン
+
+CSSルールのグループをパッケージ化して複数の要素に適用することができる。
+
+```
+.debug_dump {
+  .
+  .
+  .
+  @include box_sizing;
+}
+```
+
+以上と以下は等価である。
+
+```
+.debug_dump {
+  .
+  .
+  .
+  -moz-box-sizing:    border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing:         border-box;
+}
+```
