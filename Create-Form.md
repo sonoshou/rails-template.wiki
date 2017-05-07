@@ -71,3 +71,15 @@ Railsのform_for/form_tagの使い分けは、
   - 例えば、何のモデルに基づかない検索窓のようなフォームを作成するとき
 
 である。
+
+## CSRF対策
+
+Railsでは、CSRF対策として、formタグの内側に以下のHTMLが生成される。
+
+```
+<input name="utf8" type="hidden" value="&#x2713;" />
+<input name="authenticity_token" type="hidden"
+       value="NNb6+J/j46LcrgYUC60wQ2titMuJQ5lLqyAbnbAUkdo=" />
+```
+
+`authenticity_token`は更新するごとに異なる値となる。
