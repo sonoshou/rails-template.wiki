@@ -4,6 +4,7 @@
 
 - aplication.html.erb
 - partialファイル
+- helperファイル
 
 参考URL:
 https://railstutorial.jp/chapters/static_pages?version=5.0#sec-slightly_dynamic_pages
@@ -38,6 +39,8 @@ https://railstutorial.jp/chapters/filling_in_the_layout?version=5.0#sec-partials
     </div>
   </body>
 </html>
+
+# app/views/layouts/application.html.erb
 ```
 
 ### サンプルの意味
@@ -136,4 +139,79 @@ app/views/layouts/_[partial_file].html.erb
     </ul>
   </nav>
 </footer>
+```
+
+## helperファイル
+
+`View`の中で、単純な表示以外の処理を記述する。
+
+### サンプル1
+
+共通部分である`application.html.erb`を例にとる。  
+`full_title`というメソッドを使用している。
+
+```
+<% provide(:title, @user.name) %>
+<div class="row">
+  <aside class="col-md-4">
+    <section class="user_info">
+      <h1>
+        <%= gravatar_for @user %>
+        <%= @user.name %>
+      </h1>
+    </section>
+  </aside>
+</div>
+
+# app/views/layouts/application.html.erb
+```
+
+`full_title`は以下に定義する。
+
+```
+module ApplicationHelper
+  
+  def full_title(page_title = '')
+    base_title = "Ruby on Rails Tutorial Sample App"
+    if page_title.empty?
+      base_title
+    else
+      page_title + " | " + base_title
+    end
+  end
+end
+
+# app/helpers/application_helper.rb
+```
+
+### サンプル2
+
+```
+<% provide(:title, @user.name) %>
+<div class="row">
+  <aside class="col-md-4">
+    <section class="user_info">
+      <h1>
+        <%= gravatar_for @user %>
+        <%= @user.name %>
+      </h1>
+    </section>
+  </aside>
+</div>
+```
+
+`gravatar_for`は以下に定義する。
+
+```
+module UsersHelper
+
+  # 引数で与えられたユーザーのGravatar画像を返す
+  def gravatar_for(user)
+    gravatar_id = Digest::MD5::hexdigest(user.email.downcase)
+    gravatar_url = "https://secure.gravatar.com/avatar/#{gravatar_id}"
+    image_tag(gravatar_url, alt: user.name, class: "gravatar")
+  end
+end
+
+# app/helpers/users_helper.rb
 ```
