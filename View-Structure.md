@@ -143,7 +143,7 @@ app/views/layouts/_[partial_file].html.erb
 
 ### shared/ディレクトリ
 
-パーシャルは複数のコントローラにわたるビューに対し、専用のshared/ディレクトリを使用するようにする。
+パーシャルは複数のコントローラにわたるビューに対し、専用のshared/ディレクトリを使用するようにする。  
 https://railstutorial.jp/chapters/sign_up?version=5.0#sec-signup_error_messages
 
 ```
