@@ -161,6 +161,14 @@ https://railstutorial.jp/chapters/sign_up?version=5.0#sec-signup_error_messages
 <% end %>
 ```
 
+#### pluralizeメソッド
+
+英語専用のメソッド。複数形の文字列に対応することができる。  
+
+```
+<%= pluralize(@user.errors.count, "error") %>
+```
+
 ## helperファイル
 
 `View`の中で、単純な表示以外の処理を記述する。
