@@ -2,7 +2,7 @@
 
 Railsでは、ログイン時のメッセージや、登録や更新時の成功通知などの簡易な通知のために、**flash**という仕組みが用意されている。
 
-### サンプル
+### サンプル1
 
 ユーザ登録後に、一度きりの `flash` を表示する例。
 
@@ -30,4 +30,33 @@ class UsersController < ApplicationController
 end
 
 # app/controllers/users_controller.rb
+```
+
+### Bootstrap
+
+Bootstrap CSSは、このようなflashのクラス用に4つのスタイルを持っている。 (success、info、warning、danger)。
+
+### サンプル2
+
+```
+<!DOCTYPE html>
+<html>
+  .
+  .
+  .
+  <body>
+    <%= render 'layouts/header' %>
+    <div class="container">
+      <% flash.each do |message_type, message| %>
+        <div class="alert alert-<%= message_type %>"><%= message %></div>
+      <% end %>
+      <%= yield %>
+      <%= render 'layouts/footer' %>
+      <%= debug(params) if Rails.env.development? %>
+    </div>
+    .
+    .
+    .
+  </body>
+</html>
 ```
