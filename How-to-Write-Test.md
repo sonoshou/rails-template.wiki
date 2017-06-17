@@ -134,3 +134,33 @@ end
 データベース上の任意のカラムにインデックス (index) を追加し、  
 そのインデックスが一意であるようにすれば解決する。  
 また、インデックスにより、`find`などの検索が高速に動作する。
+
+## フォームのテスト
+
+新規ユーザー登録用の統合テストを生成する。
+
+```
+rails generate integration_test users_signup
+```
+
+テストを記述する。
+
+```
+require 'test_helper'
+
+class UsersSignupTest < ActionDispatch::IntegrationTest
+
+  test "invalid signup information" do
+    get signup_path
+    assert_no_difference 'User.count' do
+      post users_path, params: { user: { name:  "",
+                                         email: "user@invalid",
+                                         password:              "foo",
+                                         password_confirmation: "bar" } }
+    end
+    assert_template 'users/new'
+  end
+end
+
+# test/integration/users_signup_test.rb
+```
