@@ -83,3 +83,31 @@ Railsでは、CSRF対策として、formタグの内側に以下のHTMLが生成
 ```
 
 `authenticity_token`は更新するごとに異なる値となる。
+
+## フォームの値の受け取り
+
+`user_params` をプライベートメソッドとすることが慣習。
+
+```
+lass UsersController < ApplicationController
+  .
+  .
+  .
+  def create
+    @user = User.new(user_params)
+    if @user.save
+      # 保存の成功をここで扱う。
+    else
+      render 'new'
+    end
+  end
+
+  private
+
+    def user_params
+      params.require(:user).permit(:name, :email, :password,
+                                   :password_confirmation)
+    end
+end
+```
+
