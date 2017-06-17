@@ -36,9 +36,12 @@ end
 
 ### Bootstrap
 
-Bootstrap CSSは、このようなflashのクラス用に4つのスタイルを持っている。 (success、info、warning、danger)。
+Bootstrap CSSは、このようなflashのクラス用に4つのスタイルを持っている。  
+ (success、info、warning、danger)。
 
 ### サンプル2
+
+Bootstrap CSS を使って、以下のようにhtmlを記述する。
 
 ```
 <!DOCTYPE html>
