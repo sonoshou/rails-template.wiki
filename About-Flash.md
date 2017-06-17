@@ -28,4 +28,6 @@ class UsersController < ApplicationController
                                    :password_confirmation)
     end
 end
+
+# app/controllers/users_controller.rb
 ```
