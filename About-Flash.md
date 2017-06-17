@@ -2,6 +2,8 @@
 
 Railsでは、ログイン時のメッセージや、登録や更新時の成功通知などの簡易な通知のために、**flash**という仕組みが用意されている。
 
+参考URL:https://railstutorial.jp/chapters/sign_up?version=5.0#sec-the_flash
+
 ### サンプル1
 
 ユーザ登録後に、一度きりの `flash` を表示する例。
@@ -59,4 +61,6 @@ Bootstrap CSSは、このようなflashのクラス用に4つのスタイルを�
     .
   </body>
 </html>
+
+# app/views/layouts/application.html.erb
 ```
