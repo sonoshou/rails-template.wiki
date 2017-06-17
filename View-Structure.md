@@ -141,6 +141,26 @@ app/views/layouts/_[partial_file].html.erb
 </footer>
 ```
 
+### shared/ディレクトリ
+
+パーシャルは複数のコントローラにわたるビューに対し、専用のshared/ディレクトリを使用するようにする。
+https://railstutorial.jp/chapters/sign_up?version=5.0#sec-signup_error_messages
+
+```
+<% if @user.errors.any? %>
+  <div id="error_explanation">
+    <div class="alert alert-danger">
+      The form contains <%= pluralize(@user.errors.count, "error") %>.
+    </div>
+    <ul>
+    <% @user.errors.full_messages.each do |msg| %>
+      <li><%= msg %></li>
+    <% end %>
+    </ul>
+  </div>
+<% end %>
+```
+
 ## helperファイル
 
 `View`の中で、単純な表示以外の処理を記述する。
